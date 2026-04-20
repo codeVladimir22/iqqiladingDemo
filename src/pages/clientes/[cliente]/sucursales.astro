@@ -1,0 +1,51 @@
+---
+import ClientShell from '../../../components/ClientShell.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { getClientBySlug, getClientPaths } from '../../../lib/clients';
+
+export function getStaticPaths() {
+	return getClientPaths();
+}
+
+const client = getClientBySlug(Astro.params.cliente!);
+
+if (!client) {
+	throw new Error('Cliente no encontrado.');
+}
+---
+
+<Layout title={`${client.brandName} | Sucursales`}>
+	<ClientShell client={client} currentPath={`/clientes/${client.slug}/sucursales/`}>
+		<h1>Sucursales</h1>
+		<div class="branch-grid">
+			{
+				client.branches.map((branch) => (
+					<article>
+						<h2>{branch.name}</h2>
+						<p>{branch.address}</p>
+						<p><strong>{branch.schedule}</strong></p>
+					</article>
+				))
+			}
+		</div>
+	</ClientShell>
+</Layout>
+
+<style>
+	.branch-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 0.8rem;
+	}
+
+	article {
+		background: #fff;
+		border: 1px solid #efd8c2;
+		border-radius: 0.8rem;
+		padding: 1rem;
+	}
+
+	h2 {
+		margin-top: 0;
+	}
+</style>

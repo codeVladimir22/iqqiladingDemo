@@ -1,0 +1,122 @@
+---
+import type { ClientSite } from '../types/client';
+
+interface Props {
+	client: ClientSite;
+	currentPath: string;
+}
+
+const { client, currentPath } = Astro.props;
+
+const links = [
+	{ href: `/clientes/${client.slug}/`, label: 'Inicio' },
+	{ href: `/clientes/${client.slug}/menu/`, label: 'Menu' },
+	{ href: `/clientes/${client.slug}/sucursales/`, label: 'Sucursales' },
+	{ href: `/clientes/${client.slug}/promociones/`, label: 'Promociones' },
+	{ href: `/clientes/${client.slug}/contacto/`, label: 'Contacto' },
+];
+---
+
+<div class="shell">
+	<header class="topbar">
+		<div class="container">
+			<a href={`/clientes/${client.slug}/`} class="brand">{client.brandName}</a>
+			<nav>
+				{
+					links.map((link) => (
+						<a class={currentPath === link.href ? 'active' : ''} href={link.href}>
+							{link.label}
+						</a>
+					))
+				}
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<slot />
+	</main>
+
+	<footer class="footer">
+		<div class="container">
+			<p>{client.brandName} - {client.tagline}</p>
+			<div class="footer-actions">
+				<a href={client.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
+				<a href={client.mapsUrl} target="_blank" rel="noreferrer">Ubicacion</a>
+			</div>
+		</div>
+	</footer>
+</div>
+
+<style>
+	.container {
+		width: min(1100px, 92%);
+		margin: 0 auto;
+	}
+
+	.topbar {
+		position: sticky;
+		top: 0;
+		background: rgba(255, 248, 241, 0.94);
+		backdrop-filter: blur(6px);
+		border-bottom: 1px solid #efd8c2;
+	}
+
+	.topbar .container {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		align-items: center;
+		padding: 0.95rem 0;
+	}
+
+	.brand {
+		font-weight: 800;
+		color: #a83c1e;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+	}
+
+	nav a {
+		padding: 0.35rem 0.6rem;
+		border-radius: 999px;
+	}
+
+	nav a.active {
+		background: #a83c1e;
+		color: #fff;
+	}
+
+	main {
+		padding: 2rem 0 2.8rem;
+	}
+
+	.footer {
+		padding: 1.4rem 0 2rem;
+		border-top: 1px solid #efd8c2;
+	}
+
+	.footer .container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+
+	.footer-actions {
+		display: flex;
+		gap: 0.7rem;
+	}
+
+	.footer-actions a {
+		background: #2a1f1a;
+		color: #fff;
+		padding: 0.45rem 0.8rem;
+		border-radius: 0.5rem;
+	}
+</style>

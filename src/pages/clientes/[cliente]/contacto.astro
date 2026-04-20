@@ -1,0 +1,47 @@
+---
+import ClientShell from '../../../components/ClientShell.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { getClientBySlug, getClientPaths } from '../../../lib/clients';
+
+export function getStaticPaths() {
+	return getClientPaths();
+}
+
+const client = getClientBySlug(Astro.params.cliente!);
+
+if (!client) {
+	throw new Error('Cliente no encontrado.');
+}
+---
+
+<Layout title={`${client.brandName} | Contacto`}>
+	<ClientShell client={client} currentPath={`/clientes/${client.slug}/contacto/`}>
+		<h1>Contacto</h1>
+		<p>Haz tu pedido en segundos por WhatsApp o abre la ubicacion para visitarnos.</p>
+		<div class="actions">
+			<a href={client.whatsappUrl} target="_blank" rel="noreferrer">Pedir por WhatsApp</a>
+			<a class="secondary" href={client.mapsUrl} target="_blank" rel="noreferrer">Abrir ubicacion</a>
+		</div>
+	</ClientShell>
+</Layout>
+
+<style>
+	.actions {
+		display: flex;
+		gap: 0.7rem;
+		flex-wrap: wrap;
+		margin-top: 0.9rem;
+	}
+
+	.actions a {
+		background: #a83c1e;
+		color: #fff;
+		padding: 0.6rem 0.95rem;
+		border-radius: 0.55rem;
+		font-weight: 700;
+	}
+
+	.actions .secondary {
+		background: #2a1f1a;
+	}
+</style>

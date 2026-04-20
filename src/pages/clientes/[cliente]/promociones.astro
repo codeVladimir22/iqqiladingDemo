@@ -1,0 +1,51 @@
+---
+import ClientShell from '../../../components/ClientShell.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { getClientBySlug, getClientPaths } from '../../../lib/clients';
+
+export function getStaticPaths() {
+	return getClientPaths();
+}
+
+const client = getClientBySlug(Astro.params.cliente!);
+
+if (!client) {
+	throw new Error('Cliente no encontrado.');
+}
+---
+
+<Layout title={`${client.brandName} | Promociones`}>
+	<ClientShell client={client} currentPath={`/clientes/${client.slug}/promociones/`}>
+		<h1>Promociones</h1>
+		<div class="promo-grid">
+			{
+				client.promotions.map((promo) => (
+					<article>
+						<h2>{promo.title}</h2>
+						<p>{promo.description}</p>
+					</article>
+				))
+			}
+		</div>
+	</ClientShell>
+</Layout>
+
+<style>
+	.promo-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 0.8rem;
+	}
+
+	article {
+		background: #fff;
+		border: 1px solid #efd8c2;
+		border-radius: 0.8rem;
+		padding: 1rem;
+	}
+
+	h2 {
+		margin-top: 0;
+		color: #a83c1e;
+	}
+</style>

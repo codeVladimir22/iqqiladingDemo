@@ -1,46 +1,41 @@
-# Astro Starter Kit: Basics
+# Landing Multi-Cliente con Astro
 
-```sh
-npm create astro@latest -- --template basics
-```
+Base multipagina para restaurantes, lista para GitHub y deploy en Vercel.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Estructura principal
 
-## 🚀 Project Structure
+- `src/content/clients/`: contenido por cliente (branding, menu, sucursales, promociones)
+- `src/pages/clientes/[cliente]/`: rutas multipagina por cliente
+- `src/components/ClientShell.astro`: layout de navegacion y footer reusable
+- `src/layouts/Layout.astro`: metadatos y estructura HTML base
 
-Inside of your Astro project, you'll see the following folders and files:
+## Cliente inicial incluido
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+- `tacos-monterrey`
+- Rutas generadas:
+  - `/clientes/tacos-monterrey/`
+  - `/clientes/tacos-monterrey/menu/`
+  - `/clientes/tacos-monterrey/sucursales/`
+  - `/clientes/tacos-monterrey/promociones/`
+  - `/clientes/tacos-monterrey/contacto/`
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Comandos
 
-## 🧞 Commands
+- `npm install`
+- `npm run dev`
+- `npm run build`
+- `npm run preview`
 
-All commands are run from the root of the project, from a terminal:
+## Como agregar un nuevo cliente
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Crear un archivo en `src/content/clients/` con su data (slug, menu, contacto, etc.).
+2. Importarlo y agregarlo al arreglo `clients` en `src/content/clients/index.ts`.
+3. Ejecutar `npm run build` para verificar rutas estaticas.
 
-## 👀 Want to learn more?
+## Deploy en Vercel
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Subir este directorio a un repositorio GitHub.
+2. En Vercel, importar el repo.
+3. Framework preset: `Astro` (se detecta automaticamente).
+4. Build command: `npm run build`.
+5. Output directory: `dist`.

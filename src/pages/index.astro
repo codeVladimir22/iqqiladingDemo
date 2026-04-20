@@ -1,11 +1,63 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { clients } from '../content/clients';
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="Plataforma de Landings | Astro"
+	description="Base multipagina y multi-cliente para restaurantes, lista para Vercel."
+>
+	<section class="wrapper">
+		<h1>Plataforma Multi-Cliente en Astro</h1>
+		<p>
+			Este proyecto inicia con una demo de <strong>Tacos Monterrey</strong> y queda preparado para escalar
+			a multiples clientes.
+		</p>
+
+		<div class="grid">
+			{
+				clients.map((client) => (
+					<article>
+						<h2>{client.brandName}</h2>
+						<p>{client.tagline}</p>
+						<a href={`/clientes/${client.slug}/`}>Ver sitio</a>
+					</article>
+				))
+			}
+		</div>
+	</section>
 </Layout>
+
+<style>
+	.wrapper {
+		width: min(900px, 92%);
+		margin: 3rem auto;
+	}
+
+	h1 {
+		margin-bottom: 0.5rem;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+
+	article {
+		border: 1px solid #efd8c2;
+		border-radius: 0.8rem;
+		padding: 1rem;
+		background: #fff;
+	}
+
+	article a {
+		display: inline-block;
+		margin-top: 0.7rem;
+		background: #a83c1e;
+		color: #fff;
+		padding: 0.45rem 0.85rem;
+		border-radius: 0.5rem;
+	}
+</style>

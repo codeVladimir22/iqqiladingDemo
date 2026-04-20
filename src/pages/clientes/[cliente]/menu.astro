@@ -1,0 +1,66 @@
+---
+import ClientShell from '../../../components/ClientShell.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { getClientBySlug, getClientPaths } from '../../../lib/clients';
+
+export function getStaticPaths() {
+	return getClientPaths();
+}
+
+const client = getClientBySlug(Astro.params.cliente!);
+
+if (!client) {
+	throw new Error('Cliente no encontrado.');
+}
+---
+
+<Layout title={`${client.brandName} | Menu`} description={`Menu de ${client.brandName}`}>
+	<ClientShell client={client} currentPath={`/clientes/${client.slug}/menu/`}>
+		<h1>Menu</h1>
+		<div class="menu-grid">
+			{
+				client.menuItems.map((item) => (
+					<article>
+						<div>
+							<h2>{item.name}</h2>
+							<p>{item.description}</p>
+						</div>
+						<strong>{item.price}</strong>
+					</article>
+				))
+			}
+		</div>
+	</ClientShell>
+</Layout>
+
+<style>
+	.menu-grid {
+		display: grid;
+		gap: 0.8rem;
+	}
+
+	article {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.8rem;
+		align-items: center;
+		padding: 1rem;
+		background: #fff;
+		border: 1px solid #efd8c2;
+		border-radius: 0.8rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 1.05rem;
+	}
+
+	p {
+		margin: 0.25rem 0 0;
+	}
+
+	strong {
+		font-size: 1.05rem;
+		color: #a83c1e;
+	}
+</style>
